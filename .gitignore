@@ -1,0 +1,18 @@
+.claude/
+.agents/
+.codex/
+
+# Archivos fuente y material de trabajo local
+*.docx
+Paleta de colores.txt
+ChatGPT Image*.png
+HISTORIAS DESTACADAS.png
+PRECIOS CON OFF.png
+PRECIOS SIN OFF.png
+LOGO PIXELTECH.png
+LOGO PIXELTECH SERVICIO TECNICO.png
+
+# Temporales de sistema/editor
+Thumbs.db
+desktop.ini
+.DS_Store

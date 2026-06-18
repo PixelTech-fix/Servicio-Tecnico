@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelTech | Reparacion de celulares</title>
+  <meta name="description" content="PixelTech: reparacion de celulares en Zona Norte, Villa Ballester y alrededores. Consulta por WhatsApp.">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PixelTech | Reparacion de celulares">
+  <meta property="og:description" content="Reparacion de celulares en Villa Ballester, Zona Norte y alrededores.">
+  <meta property="og:image" content="assets/og-pixeltech.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #07090c;
+      --surface: #0d1218;
+      --surface-2: #111a23;
+      --ink: #f4f7fb;
+      --muted: #9ba8b6;
+      --soft: #cfdae6;
+      --blue: #00a8ff;
+      --blue-2: #1174ff;
+      --green: #25d366;
+      --line: rgba(110, 186, 255, .2);
+      --radius: 8px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .42);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(0, 168, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 168, 255, .045) 1px, transparent 1px),
+        radial-gradient(circle at 72% 12%, rgba(0, 168, 255, .16), transparent 28rem),
+        radial-gradient(circle at 16% 16%, rgba(37, 211, 102, .1), transparent 22rem),
+        var(--bg);
+      background-size: 48px 48px, 48px 48px, auto, auto, auto;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 9, 12, .86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(0, 168, 255, .22);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand > span > span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand strong .blue {
+      display: inline;
+    }
+
+    .blue { color: var(--blue); }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--soft);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .navlinks a {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 9px 11px;
+    }
+
+    .navlinks a:hover,
+    .navlinks a.active {
+      border-color: var(--line);
+      color: var(--blue);
+      background: rgba(0, 168, 255, .06);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      min-width: 0;
+      max-width: 100%;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      color: #06120b;
+      background: linear-gradient(135deg, #19b85f, var(--green));
+      box-shadow: 0 16px 34px rgba(37, 211, 102, .18);
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: normal;
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .03);
+      border-color: rgba(0, 168, 255, .42);
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 70px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -.035em;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: 4.35rem;
+    }
+
+    .lead {
+      width: 100%;
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: var(--soft);
+      font-size: 1.2rem;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 690px;
+      margin-top: 30px;
+    }
+
+    .fact {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(13, 18, 24, .72);
+    }
+
+    .fact b {
+      display: block;
+      color: var(--blue);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--soft);
+      font-size: .82rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .phone-panel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(0, 168, 255, .14), transparent 42%),
+        rgba(13, 18, 24, .82);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .phone {
+      position: relative;
+      width: 210px;
+      height: 390px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 32px;
+      background: linear-gradient(180deg, #111923, #05080d);
+      box-shadow: inset 0 0 0 8px #07090c, 0 0 48px rgba(0, 168, 255, .18);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 70px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .16);
+      transform: translateX(-50%);
+    }
+
+    .phone-screen {
+      position: absolute;
+      inset: 42px 18px 24px;
+      display: grid;
+      align-content: end;
+      gap: 12px;
+      border-radius: 22px;
+      padding: 18px;
+      background:
+        linear-gradient(135deg, rgba(0, 168, 255, .24), transparent 44%),
+        linear-gradient(180deg, #0b1119, #05070b);
+    }
+
+    .phone-screen img {
+      width: 112px;
+      height: 112px;
+      border: 1px solid rgba(0, 168, 255, .45);
+      border-radius: 50%;
+      margin: 0 auto 38px;
+      padding: 6px;
+      background: rgba(5, 8, 13, .92);
+      box-shadow: 0 0 34px rgba(0, 168, 255, .3), 0 0 0 8px rgba(0, 168, 255, .04);
+    }
+
+    .signal {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 168, 255, .8);
+      box-shadow: 0 16px 0 rgba(37, 211, 102, .7), 0 32px 0 rgba(255, 255, 255, .18);
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .7fr);
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 { font-size: 2.55rem; }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 250px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(13, 18, 24, .82);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .18);
+    }
+
+    .service code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(0, 168, 255, .42);
+      border-radius: var(--radius);
+      color: var(--blue);
+      background: rgba(0, 168, 255, .08);
+      font-family: inherit;
+      font-weight: 900;
+    }
+
+    .service h3 { font-size: 1.28rem; }
+
+    .service p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-weight: 640;
+    }
+
+    .strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 14, 20, .68);
+    }
+
+    .rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: rgba(13, 18, 24, .72);
+    }
+
+    .row strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .row span {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .row .row-wa {
+      color: var(--blue);
+      font-weight: 950;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      border-left: 2px solid var(--blue);
+      padding: 6px 0 6px 18px;
+    }
+
+    .step b {
+      color: var(--blue);
+      font-size: .86rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .step h3 {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    .step p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-weight: 640;
+    }
+
+    .cta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid rgba(0, 168, 255, .36);
+      border-radius: var(--radius);
+      padding: 32px;
+      background:
+        linear-gradient(135deg, rgba(0, 168, 255, .12), rgba(37, 211, 102, .08)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 12px 0 0;
+      color: var(--soft);
+      font-weight: 650;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 88px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .float-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 12;
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      color: #05140c;
+      background: var(--green);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .45), 0 0 28px rgba(37, 211, 102, .28);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 3.35rem; }
+      h2 { font-size: 2.15rem; }
+
+      .service-grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .nav { min-height: 70px; }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand strong { font-size: 1.08rem; }
+      .brand > span > span { font-size: .66rem; }
+      .navlinks { display: none; }
+
+      .hero { padding: 46px 0 42px; }
+      h1 { font-size: 2.55rem; }
+      .lead { font-size: 1.05rem; }
+
+      .facts,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-panel { min-height: 360px; }
+
+      .phone {
+        width: 178px;
+        height: 330px;
+      }
+
+      .row { grid-template-columns: 1fr; }
+      .row .row-wa { text-align: left; }
+
+      .hero-actions .button,
+      .cta .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Navegacion principal">
+      <a class="brand" href="index.html" aria-label="PixelTech inicio">
+        <img src="assets/logo-pixeltech-servicio-tecnico.png" alt="Logo PixelTech">
+        <span>
+          <strong>Pixel<span class="blue">Tech</span></strong>
+          <span>PC & celulares</span>
+        </span>
+      </a>
+      <div class="navlinks">
+        <a href="index.html">PC</a>
+        <a class="active" href="celulares.html">Celulares</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Villa Ballester y Zona Norte</span>
+          <h1>Reparacion de celulares con trato <span class="blue">CLARO</span></h1>
+          <p class="lead">Una experiencia simple: nos contas que le pasa, revisamos el caso y te indicamos el camino antes de avanzar.</p>
+          <div class="hero-actions">
+            <a class="button js-wa" href="#" data-message="Hola! quiero consultar por reparacion de celular.">Consultar por WhatsApp</a>
+            <a class="button secondary" href="#servicios">Ver servicios</a>
+          </div>
+          <div class="facts" aria-label="Datos del servicio">
+            <div class="fact"><span>Consulta directa</span></div>
+            <div class="fact"><span>Revision clara</span></div>
+            <div class="fact"><span>Sin vueltas</span></div>
+          </div>
+        </div>
+
+        <aside class="phone-panel" aria-label="PixelTech celulares">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/logo-pixeltech-servicio-tecnico.png" alt="Logo PixelTech">
+              <span class="signal"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Reparaciones para uso <span class="blue">diario</span></h2>
+          <p>Enfocado en celulares: problemas comunes, comunicacion simple y presupuesto antes de avanzar.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <code>01</code>
+            <h3>Pantalla y modulo</h3>
+            <p>Consulta por golpes, vidrio roto, imagen con fallas o tactil que no responde correctamente.</p>
+          </article>
+          <article class="service">
+            <code>02</code>
+            <h3>Bateria y carga</h3>
+            <p>Revision por descarga rapida, apagados, carga lenta o problemas con el conector.</p>
+          </article>
+          <article class="service">
+            <code>03</code>
+            <h3>Revision general</h3>
+            <p>Diagnostico inicial del problema para decidir si conviene reparar y que pieza puede hacer falta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Que podes consultar</h2>
+          <p>Sin listas eternas ni promesas automaticas. Primero entendemos el problema y despues te orientamos.</p>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div><strong>Celular golpeado</strong><span>Pantalla rota, tactil fallando, manchas o imagen con lineas.</span></div>
+            <a class="row-wa js-wa" href="#" data-message="Hola! quiero consultar por un celular golpeado o pantalla rota.">Consultar</a>
+          </div>
+          <div class="row">
+            <div><strong>No carga bien</strong><span>Falla de pin, cable, bateria o suciedad en zona de carga.</span></div>
+            <a class="row-wa js-wa" href="#" data-message="Hola! quiero consultar por un celular que no carga bien.">Consultar</a>
+          </div>
+          <div class="row">
+            <div><strong>Problema de bateria</strong><span>Se apaga, dura poco o baja porcentaje de manera irregular.</span></div>
+            <a class="row-wa js-wa" href="#" data-message="Hola! quiero consultar por problema de bateria en mi celular.">Consultar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Proceso simple</h2>
+          <p>Ideal para clientes jovenes y grandes: claro, directo y sin tecnicismos innecesarios.</p>
+        </div>
+        <div class="process">
+          <article class="step"><b>Paso 1</b><h3>Consulta</h3><p>Mandas modelo, problema y fotos si ayudan.</p></article>
+          <article class="step"><b>Paso 2</b><h3>Revision</h3><p>Se evalua que puede estar fallando.</p></article>
+          <article class="step"><b>Paso 3</b><h3>Presupuesto</h3><p>Te contamos opciones antes de avanzar.</p></article>
+          <article class="step"><b>Paso 4</b><h3>Entrega</h3><p>Retiras el equipo con el trabajo explicado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap cta">
+        <div>
+          <h2>Contanos que le pasa a tu celular</h2>
+          <p>Atencion en Villa Ballester, Zona Norte y alrededores. Mandanos modelo y falla por WhatsApp para orientarte mejor.</p>
+        </div>
+        <a class="button js-wa" href="#" data-message="Hola! quiero consultar por la reparacion de mi celular.">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">PixelTech - Villa Ballester y Zona Norte - Instagram: @pixeltech.service</div>
+  </footer>
+
+  <a class="float-wa js-wa" href="#" aria-label="WhatsApp PixelTech" data-message="Hola! quiero hacer una consulta por reparacion de celulares.">
+    <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91a9.86 9.86 0 0 0-2.91-7.01Zm-7.01 15.24h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 5.83 2.42 8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+  </a>
+
+  <script>
+    const whatsappNumber = "5491158533109";
+
+    document.querySelectorAll(".js-wa").forEach((link) => {
+      const message = link.dataset.message || "Hola! quiero hacer una consulta.";
+      link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+  </script>
+</body>
+</html>
